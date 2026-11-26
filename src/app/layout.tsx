@@ -7,7 +7,6 @@ import FloatingBadge from "@/components/FloatingBadge";
 import ScrollAvatar from "@/components/ScrollAvatar";
 import CursorFollower from "@/components/CursorFollower";
 import CinematicIntro from "@/components/CinematicIntro";
-import SoundToggle from "@/components/SoundToggle";
 import SmoothScroll from "@/components/SmoothScroll";
 import KeyToEnter from "@/components/KeyToEnter";
 import "./globals.css";
@@ -74,7 +73,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SmoothScroll />
           <KeyToEnter />
           <CinematicIntro />
-          <SoundToggle />
           <CursorFollower />
           <FloatingBadge />
           <ScrollAvatar />
