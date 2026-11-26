@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { useHeroIntro } from "@/context/HeroIntroContext";
-import { sfx } from "@/lib/sfx";
 
 type Letter = { ch: string; x: number; w: number; y: number; y0: number; vy: number; r0: number; state: 0 | 1 | 2; ts: number; sy: number; delay: number; col: string };
 type Part = { x: number; y: number; vx: number; vy: number; s: number; life: number; age: number; c: string; d: boolean; rot: number; vr: number };
@@ -153,8 +152,6 @@ export default function CinematicIntro({ name = "Nishant Sah" }: { name?: string
     };
     const impact = (l: Letter) => {
       const p = Math.min(1.6, Math.max(0.6, l.vy / (H * 1.5))), sc = fs / 110;
-      sfx.impact(p, Math.max(-0.7, Math.min(0.7, (l.x / W - 0.5) * 1.6)), letters.indexOf(l), letters.length);
-      if (letters.every((x) => x === l || x.state !== 0)) sfx.finale();
       shake = Math.min(14, shake + 8 * p);
       flash = Math.min(0.4, flash + 0.15 * p);
       for (let k = 0, n = (60 * p) | 0; k < n; k++) {
@@ -234,7 +231,6 @@ export default function CinematicIntro({ name = "Nishant Sah" }: { name?: string
       for (const l of letters) {
         if (l.state === 0) {
           if (t < l.delay) continue;
-          if (l.vy === 0) sfx.whoosh(Math.max(-0.7, Math.min(0.7, (l.x / W - 0.5) * 1.6)));
           l.vy += G * dt;
           l.y += l.vy * dt;
           if (l.y >= gy) { l.y = gy; impact(l); l.state = 1; l.ts = 0; }
@@ -274,7 +270,6 @@ export default function CinematicIntro({ name = "Nishant Sah" }: { name?: string
       layout();
       parts = []; rings = []; clouds = []; shake = 0; flash = 0; fading = false;
       t0 = last = performance.now();
-      sfx.intro();
       raf = requestAnimationFrame(tick);
     };
     api.current = { play, skip, settle };
