@@ -93,8 +93,13 @@ export default function Home() {
             <p className="relative z-10 mt-2 font-mono text-sm text-violet-300 sm:mt-3">
               Computer Engineering · {site.university} · 2nd year, 1st semester
             </p>
-            <div id="hero-name-slot" className="relative z-10 my-2 h-[80px] sm:h-[120px] md:h-[160px] w-full flex items-center justify-center">
-              <h1 className="sr-only">Nishant Sah</h1>
+            <h1 className="sr-only">Nishant Sah</h1>
+            <div id="hero-name-slot" aria-hidden="true" className="relative h-[clamp(130px,16vw,230px)] w-full">
+              <div className="hero-glow" />
+              <div className="hero-ground" />
+              <p className="hero-name-ghost">
+                NISHANT <span>SAH</span>
+              </p>
             </div>
             <p className="relative z-10 mt-3 font-mono text-lg text-zinc-300 md:text-xl">
               Computer Engineering Student · Robotics & IoT · Lifelong learner
