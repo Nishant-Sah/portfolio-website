@@ -91,13 +91,55 @@ h1, h2, h3 {
 main {
   position: relative;
   z-index: 1;
-  transition: opacity 2.2s cubic-bezier(0.45, 0, 0.2, 1) 0.15s;
 }
 
-html.cinematic-lock {
-  overflow: hidden !important;
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: -1;
+  width: 100vw;
+  margin-left: -50vw;
+  height: min(110vh, 980px);
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 70% at 50% 100%, rgba(139, 124, 255, 0.16), transparent 70%);
 }
-
-html.cinematic-lock main {
-  opacity: 0;
+.hero-ground {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: -1;
+  width: 100vw;
+  margin-left: -50vw;
+  height: min(52vh, 460px);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(230, 207, 163, 0.16) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
+    radial-gradient(circle at 70% 60%, rgba(176, 143, 98, 0.14) 0 1px, transparent 1.5px) 0 0 / 13px 13px,
+    linear-gradient(#4a4034, #1d1914);
+  border-top: 1px solid rgba(243, 227, 191, 0.4);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+.hero-name-ghost {
+  --ghost: 0.38;
+  position: absolute;
+  left: 50%;
+  bottom: -0.04em;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-display), var(--font-jetbrains), ui-sans-serif, sans-serif;
+  font-weight: 700;
+  font-size: clamp(48px, 11.7vw, 222px);
+  line-height: 0.8;
+  color: rgb(242 240 250 / var(--ghost));
+  text-shadow: 0 0 36px rgba(139, 124, 255, 0.18);
+}
+.hero-name-ghost span {
+  background: linear-gradient(90deg, #9b8cff, #e58fc8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: calc(var(--ghost) * 1.1);
 }
