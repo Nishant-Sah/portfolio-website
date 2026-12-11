@@ -1,0 +1,1 @@
+Archived falling-name intro and its sound. Not used. To restore, rename the .bak files back to their original names and paths and render <CinematicIntro /> and <SoundToggle /> inside <HeroIntroProvider> in layout.tsx.
